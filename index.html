@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #0a0a0a; color: #e5e7eb; }
+        .text-maroon { color: #800000; }
+        .bg-maroon { background-color: #800000; }
+        
+        /* Navbar & Scroll Spy */
+        .glass { background: transparent; transition: all 0.4s ease; border-bottom: 1px solid transparent; }
+        .glass.scrolled { background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(128, 0, 0, 0.3); }
+        .nav-link { position: relative; transition: color 0.3s; color: #9ca3af; }
+        .nav-link.active { color: #ff4d4d !important; }
+        .nav-link.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: #800000; }
+
+        /* Icons Filter */
+        .icon-light { filter: brightness(0) invert(1); opacity: 0.7; transition: all 0.3s ease; }
+        .icon-light:hover { opacity: 1; filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(255,255,255,0.2)); }
+
+        /* Cards & Modal */
+        .project-card { background: #111111; border: 1px solid #1a1a1a; transition: all 0.3s ease; }
+        .project-card:hover { border-color: #800000; transform: translateY(-5px); }
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #800000; }
+    </style>
+</head>
+<body class="selection:bg-red-900 selection:text-white overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 glass">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold tracking-tighter uppercase">PORT<span class="text-maroon">FOLIO.</span></h1>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 text-[10px] font-bold uppercase tracking-[0.2em]">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-[#0a0a0a] border-b border-maroon/20 p-6 flex-col space-y-4 text-center text-[10px] font-bold uppercase tracking-widest shadow-2xl">
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2">About</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="block py-2">Projects</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero & About Section -->
+    <section id="about" class="min-h-screen flex flex-col justify-center px-6 pt-32 pb-20 section-area">
+        <div class="max-w-4xl mx-auto text-center mb-24">
+            <h2 class="text-red-800 font-bold tracking-[0.4em] uppercase text-[10px] mb-4">Disya Nabila Shativa Resnanda</h2>
+            <h1 class="text-4xl md:text-7xl font-bold mb-8 leading-tight">
+                Building Solutions Through <span class="text-maroon">Code</span> & <span class="text-maroon">Logic.</span>
+            </h1>
+            <p class="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                Information Technology student at Telkom University with an interest in web development and software engineering.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#projects" class="bg-maroon text-white px-8 md:px-10 py-3 rounded text-[10px] font-bold tracking-widest hover:bg-[#600000] transition shadow-lg shadow-maroon/20 uppercase">VIEW PROJECTS</a>
+                <a href="#contact" class="border border-white/10 px-8 md:px-10 py-3 rounded text-[10px] font-bold tracking-widest hover:bg-white/5 transition uppercase">CONTACT ME</a>
+            </div>
+        </div>
+
+        <!-- About Me & Skills Grid -->
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 md:gap-20 border-t border-white/5 pt-20">
+            
+            <!-- About Me + Soft Skills -->
+            <div>
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-3 italic">
+                    <span class="w-8 h-[2px] bg-maroon"></span> About Me
+                </h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-10">
+                    Experienced in building web-based projects using modern technologies and collaborating in academic and organizational environments. Familiar with frontend and backend development concepts, responsive UI design, and problem-solving in programming. Motivated to learn new technologies and contribute to real-world web development projects.
+                </p>
+                
+                <div>
+                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-4 italic">Soft Skills</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded text-[9px] text-gray-400 uppercase tracking-wider transition hover:border-maroon/50">Problem Solving</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded text-[9px] text-gray-400 uppercase tracking-wider transition hover:border-maroon/50">Time Management</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded text-[9px] text-gray-400 uppercase tracking-wider transition hover:border-maroon/50">Adaptability</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded text-[9px] text-gray-400 uppercase tracking-wider transition hover:border-maroon/50">Teamwork</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tech Skills (Programming, Database, Tools) -->
+            <div class="space-y-10">
+                <!-- Programming -->
+                <div>
+                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-maroon mb-6 italic">Programming</h4>
+                    <div class="flex flex-wrap gap-6 md:gap-8">
+                        <img src="assets/icons/html5.svg" class="w-7 h-7 icon-light" title="HTML5">
+                        <img src="assets/icons/css.svg" class="w-7 h-7 icon-light" title="CSS3">
+                        <img src="assets/icons/javascript.svg" class="w-7 h-7 icon-light" title="JavaScript">
+                        <img src="assets/icons/java.svg" class="w-7 h-7 icon-light" title="Java">
+                        <img src="assets/icons/cplusplus.svg" class="w-7 h-7 icon-light" title="C++">
+                        <img src="assets/icons/go.svg" class="w-7 h-7 icon-light" title="Go Language">
+                    </div>
+                </div>
+
+                <!-- Database -->
+                <div>
+                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-maroon mb-6 italic">Database</h4>
+                    <div class="flex flex-wrap gap-6 md:gap-8">
+                        <img src="assets/icons/mysql.svg" class="w-7 h-7 icon-light" title="MySQL">
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div>
+                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-maroon mb-6 italic">Tools</h4>
+                    <div class="flex flex-wrap gap-6 md:gap-8">
+                        <img src="assets/icons/laravel.svg" class="w-7 h-7 icon-light" title="Laravel">
+                        <img src="assets/icons/vscode.svg" class="w-7 h-7 icon-light" title="VS Code">
+                        <img src="assets/icons/git.svg" class="w-7 h-7 icon-light" title="Git">
+                        <img src="assets/icons/github.svg" class="w-7 h-7 icon-light" title="GitHub">
+                        <img src="assets/icons/xampp.svg" class="w-7 h-7 icon-light" title="XAMPP">
+                        <img src="assets/icons/kalilinux.svg" class="w-7 h-7 icon-light" title="Kali Linux">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-32 bg-[#050505] section-area">
+        <div class="max-w-6xl mx-auto px-6 mb-16 text-center">
+            <h2 class="text-3xl font-bold mb-4 uppercase tracking-tighter">Featured Projects</h2>
+            <div class="w-12 h-1 bg-maroon mx-auto"></div>
+        </div>
+        <div id="project-grid" class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8"></div>
+    </section>
+
+    <!-- Contact -->
+    <footer id="contact" class="py-24 border-t border-white/5 section-area">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-2xl font-bold mb-12 uppercase tracking-widest italic">Get In Touch</h2>
+            <div class="flex flex-wrap justify-center gap-10 mb-16">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=disyanabilasr@gmail.com" target="_blank" class="group flex flex-col items-center gap-3">
+                    <div class="p-4 bg-white/5 rounded-full group-hover:bg-maroon transition duration-300">
+                        <img src="assets/icons/gmail.svg" class="w-6 h-6 icon-light">
+                    </div>
+                    <span class="text-[9px] font-bold tracking-widest text-gray-500 group-hover:text-white transition uppercase">GMAIL</span>
+                </a>
+                <a href="https://linkedin.com/in/disya" target="_blank" class="group flex flex-col items-center gap-3">
+                    <div class="p-4 bg-white/5 rounded-full group-hover:bg-maroon transition duration-300">
+                        <img src="assets/icons/linkedin.svg" class="w-6 h-6 icon-light">
+                    </div>
+                    <span class="text-[9px] font-bold tracking-widest text-gray-500 group-hover:text-white transition uppercase">LINKEDIN</span>
+                </a>
+                <a href="https://github.com/disyansr" target="_blank" class="group flex flex-col items-center gap-3">
+                    <div class="p-4 bg-white/5 rounded-full group-hover:bg-maroon transition duration-300">
+                        <img src="assets/icons/github.svg" class="w-6 h-6 icon-light">
+                    </div>
+                    <span class="text-[9px] font-bold tracking-widest text-gray-500 group-hover:text-white transition uppercase">GITHUB</span>
+                </a>
+            </div>
+            <p class="text-[9px] text-gray-700 tracking-[0.5em] font-bold uppercase">&copy; ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/95 backdrop-blur-xl">
+        <div class="bg-[#0f0f0f] w-full max-w-6xl rounded overflow-hidden relative border border-white/10 max-h-[92vh] flex flex-col md:flex-row shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-[110] bg-black/60 p-2 rounded-full hover:bg-red-900 transition">
+                <i data-lucide="x" class="w-5 h-5 text-white"></i>
+            </button>
+
+            <!-- Slider Container -->
+            <div class="w-full md:w-3/5 h-64 md:h-auto bg-[#050505] relative flex items-center justify-center group overflow-hidden border-b md:border-b-0 md:border-r border-white/5">
+                <img id="modal-img" src="" class="w-full h-full object-contain transition-opacity duration-300">
+                <button onclick="changeSlide(-1)" class="absolute left-2 md:left-4 bg-black/60 p-3 rounded-full opacity-0 group-hover:opacity-100 transition hover:bg-maroon">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button onclick="changeSlide(1)" class="absolute right-2 md:right-4 bg-black/60 p-3 rounded-full opacity-0 group-hover:opacity-100 transition hover:bg-maroon">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+                <div id="slide-count" class="absolute bottom-4 bg-black/60 px-4 py-1 rounded-full text-[9px] font-bold tracking-widest"></div>
+            </div>
+
+            <!-- Detail Info -->
+            <div class="w-full md:w-2/5 p-6 md:p-10 overflow-y-auto custom-scroll">
+                <h3 id="modal-title" class="text-xl md:text-2xl font-bold mb-1 uppercase tracking-tight"></h3>
+                <p id="modal-tech" class="text-maroon font-mono text-[9px] font-bold tracking-widest mb-6"></p>
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-[9px] uppercase tracking-[0.2em] text-gray-500 font-bold mb-2 italic">Description</h4>
+                        <p id="modal-desc" class="text-gray-400 text-xs md:text-sm leading-relaxed"></p>
+                    </div>
+                    <div id="contribution-box" class="hidden">
+                        <h4 class="text-[9px] uppercase tracking-[0.2em] text-maroon font-bold mb-2 italic">My Contribution</h4>
+                        <ul id="modal-contribution" class="text-xs text-gray-300 space-y-1"></ul>
+                    </div>
+                    <div>
+                        <h4 class="text-[9px] uppercase tracking-[0.2em] text-gray-500 font-bold mb-2 italic">Features</h4>
+                        <ul id="modal-features" class="text-xs text-gray-400 space-y-1"></ul>
+                    </div>
+                    <div id="modal-links" class="flex flex-wrap gap-3 pt-6 border-t border-white/5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
